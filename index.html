@@ -161,20 +161,22 @@
   @keyframes slide{to{transform:translateX(-50%)}}
 
   /* ---------- about: staggered editorial layout, site palette ---------- */
-  .about{background:var(--cream);padding:clamp(70px,10vw,120px) 0;overflow:hidden}
+  .about{background:var(--peach);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,110px);overflow:hidden}
   .about-editorial{
+    max-width:1440px;padding-inline:clamp(24px,4vw,64px);
     display:grid;grid-template-columns:repeat(12,1fr);
-    column-gap:clamp(18px,3vw,36px);row-gap:clamp(40px,6vw,76px);
+    column-gap:clamp(18px,3vw,36px);row-gap:clamp(48px,7vw,92px);
     grid-template-areas:
       "title title title title title title title . who who who who"
-      ". . . journey journey journey journey . . . . ."
-      "what what what what portrait portrait portrait portrait approach approach approach approach";
+      ". . . . journey journey journey journey . . . ."
+      ". . . . portrait portrait portrait . approach approach approach approach"
+      "what what what . portrait portrait portrait . . . . .";
   }
   .about h2{
     grid-area:title;font-family:var(--cond);font-weight:600;text-transform:uppercase;
-    font-size:clamp(64px,9vw,118px);line-height:.92;letter-spacing:.01em;margin:0;
+    font-size:clamp(68px,10vw,132px);line-height:.92;letter-spacing:.01em;margin:0;
   }
-  .about h2 em{font-style:normal;color:var(--coral)}
+  .about h2 em{font-style:normal;color:#c75b3c}
   .about-block .num{
     font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.18em;
     color:var(--coral);margin:0 0 14px;
@@ -185,18 +187,22 @@
   }
   .about-block p{
     margin:0;text-transform:uppercase;font-size:15px;font-weight:400;
-    letter-spacing:.045em;line-height:1.75;color:var(--ink-soft);max-width:36ch;
+    letter-spacing:.045em;line-height:1.75;color:#33415c;max-width:34ch;
   }
-  .about-who{grid-area:who;padding-top:12px}
+  .about-who{grid-area:who;padding-top:18px}
+  .about-who .num{color:#b84f31}
   .about-journey{grid-area:journey}
   .about-journey .num{color:var(--blue-deep)}
-  .about-approach{grid-area:approach;padding-top:8%}
-  .about-approach .num{color:#8a6535}
-  .about-what{grid-area:what;align-self:end;padding-bottom:8%}
-  .about-what .num{color:var(--sage)}
-  .about-portrait{grid-area:portrait;position:relative;margin:0}
+  .about-approach{grid-area:approach;padding-top:6%}
+  .about-approach .num{color:#7a5527}
+  .about-what{grid-area:what;align-self:start;margin-top:-110px}
+  .about-what .num{color:#4f6f5d}
+  .about-portrait{
+    grid-area:portrait;position:relative;margin:0;
+    width:min(300px,100%);justify-self:center;align-self:start;
+  }
   .about-portrait::before{
-    content:"";position:absolute;inset:22px -22px -22px 22px;background:var(--peach);
+    content:"";position:absolute;inset:20px -20px -20px 20px;background:var(--blue);
   }
   .about-portrait img{
     position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;
@@ -210,7 +216,7 @@
   .know-btn .arrow{
     flex:none;width:52px;height:52px;border:1.5px solid var(--ink);border-radius:50%;
     display:grid;place-items:center;font-size:20px;position:relative;z-index:1;
-    background:var(--cream);transition:transform .3s ease,background .3s ease;
+    background:var(--peach);transition:transform .3s ease,background .3s ease;
   }
   .know-btn .label{
     background:var(--ink);color:var(--cream);border-radius:999px;
@@ -465,10 +471,10 @@
       grid-template-areas:"title" "who" "journey" "portrait" "approach" "what";
     }
     .about-block p{max-width:48ch}
-    .about-portrait{max-width:400px;width:100%}
+    .about-portrait{max-width:300px;width:100%;justify-self:start}
     .about-portrait::before{inset:16px -14px -16px 16px}
     .about-approach{padding-top:0}
-    .about-what{padding-bottom:0}
+    .about-what{margin-top:0}
     .about-content-grid{grid-template-columns:1fr}
     .about-page-intro{grid-template-columns:1fr}
     .about-page-photo{justify-self:start;max-width:400px}
@@ -545,27 +551,12 @@
     <p class="tagline">I <b>Design.</b> I <i>Create.</i> I <u>Influence.</u></p>
     <p class="hero-intro">I&rsquo;m passionate about web design, digital marketing and emerging technologies. I combine creativity and technology to build engaging digital experiences, strengthen online presence and help brands grow.</p>
     <a class="btn" href="#portfolio">Design Work <span aria-hidden="true">&darr;</span></a>
-    <a class="scroll-cue" href="#portfolio">Scroll<span aria-hidden="true">&#8964;</span></a>
+    <a class="scroll-cue" href="#about">Scroll<span aria-hidden="true">&#8964;</span></a>
   </section>
 
   <div class="marquee" aria-label="Skills: HTML, CSS, Bootstrap, JavaScript, WordPress, Figma, Photoshop, SEO, Google Analytics, React and TypeScript, Webflow, Shopify, Meta Ads, HubSpot CRM and Email Marketing, Canva">
     <div class="marquee-track" id="marquee" aria-hidden="true"></div>
   </div>
-
-  <!-- PORTFOLIO -->
-  <section id="portfolio" aria-label="Portfolio">
-    <div class="work-head">
-      <div class="wrap">
-        <h2>MY <em>WORK</em></h2>
-        <p>My live website projects. Tap any project to see what goes into it — then imagine your business in its place.</p>
-      </div>
-    </div>
-    <div class="grid grid-preview" id="homeGrid"></div>
-    <div class="show-more-wrap">
-      <a class="btn show-more" href="#projects">Show More <span aria-hidden="true">&rarr;</span></a>
-      <p class="show-more-note">Opens the All Projects page &mdash; Figma and concept designs included.</p>
-    </div>
-  </section>
 
   <!-- ABOUT: staggered editorial layout -->
   <section class="about" id="about" aria-label="About Amandeep">
@@ -602,6 +593,21 @@
         <h3>What I Do</h3>
         <p>I create websites and digital experiences, then help brands grow with UI/UX, SEO, social media, digital advertising and AI-powered solutions.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" aria-label="Portfolio">
+    <div class="work-head">
+      <div class="wrap">
+        <h2>MY <em>WORK</em></h2>
+        <p>My live website projects. Tap any project to see what goes into it — then imagine your business in its place.</p>
+      </div>
+    </div>
+    <div class="grid grid-preview" id="homeGrid"></div>
+    <div class="show-more-wrap">
+      <a class="btn show-more" href="#projects">Show More <span aria-hidden="true">&rarr;</span></a>
+      <p class="show-more-note">Opens the All Projects page &mdash; Figma and concept designs included.</p>
     </div>
   </section>
 
