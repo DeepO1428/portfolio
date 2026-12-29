@@ -378,6 +378,81 @@
     .grid-preview .veil h3{font-size:clamp(24px,2.4vw,32px)}
   }
 
+  /* ---------- homepage MY WORK: full-width coverflow carousel ---------- */
+  .work-full{width:100%;overflow:hidden;background:var(--cream)}
+  .carousel{
+    --slide-w:min(54vw,760px);
+    --slide-h:calc(var(--slide-w)*.625);
+    position:relative;width:100%;
+  }
+  .carousel-viewport{
+    position:relative;width:100%;overflow:hidden;
+    height:calc(var(--slide-h) + 96px);
+    touch-action:pan-y;cursor:grab;
+  }
+  .carousel-viewport:active{cursor:grabbing}
+  .carousel-viewport.dragging .carousel-slide{transition:none}
+  .carousel-slide{
+    position:absolute;left:50%;top:50%;
+    width:var(--slide-w);aspect-ratio:16/10;
+    border-radius:20px;
+    transform:translate(calc(-50% + var(--drag,0px)),-50%) scale(.86);
+    opacity:.45;filter:saturate(.72);
+    box-shadow:0 14px 34px rgba(22,35,63,.16);
+    transition:transform .65s cubic-bezier(.22,.75,.25,1),opacity .5s ease,filter .5s ease,box-shadow .5s ease;
+    will-change:transform,opacity;
+  }
+  .carousel-slide[data-offset="-1"]{
+    transform:translate(calc(-50% + var(--drag,0px) - var(--slide-w)*.78),-50%) scale(.86);
+    z-index:2;
+  }
+  .carousel-slide[data-offset="1"]{
+    transform:translate(calc(-50% + var(--drag,0px) + var(--slide-w)*.78),-50%) scale(.86);
+    z-index:2;
+  }
+  .carousel-slide[data-offset="0"]{
+    transform:translate(calc(-50% + var(--drag,0px)),-50%) scale(1.05);
+    opacity:1;filter:none;z-index:3;
+    box-shadow:0 42px 84px rgba(22,35,63,.34),0 14px 28px rgba(22,35,63,.2);
+  }
+  .carousel-slide[data-offset="2"],.carousel-slide[data-offset="-2"]{
+    transform:translate(calc(-50% + var(--drag,0px) + var(--slide-w)*1.56),-50%) scale(.72);
+    opacity:0;z-index:1;pointer-events:none;
+  }
+  .carousel-slide.no-trans{transition:none}
+  .carousel-slide .scene img{object-position:center 30%}
+  .carousel-slide .veil{padding:56px 30px 24px}
+  .carousel-arrow{
+    position:absolute;top:calc(50% - 28px);transform:translateY(-50%);z-index:5;
+    width:54px;height:54px;border-radius:50%;border:1px solid var(--ink);
+    background:var(--ink);color:var(--cream);font-size:24px;line-height:1;
+    display:grid;place-items:center;
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .carousel-arrow:hover,.carousel-arrow:focus-visible{background:var(--coral);border-color:var(--coral);color:#fff}
+  .carousel-arrow.prev{left:clamp(64px,4.5vw,88px)}
+  .carousel-arrow.next{right:clamp(64px,4.5vw,88px)}
+  .carousel-dots{display:flex;justify-content:center;gap:2px;margin-top:-18px;position:relative;z-index:5}
+  .carousel-dots button{
+    width:44px;height:44px;border:0;background:transparent;padding:0;
+    display:grid;place-items:center;
+  }
+  .carousel-dots button::after{
+    content:"";width:10px;height:10px;border-radius:999px;
+    background:rgba(22,35,63,.28);transition:all .3s ease;
+  }
+  .carousel-dots button:hover::after{background:rgba(22,35,63,.55)}
+  .carousel-dots button[aria-current="true"]::after{width:30px;background:var(--coral)}
+  @media (max-width:900px){
+    .carousel{--slide-w:min(76vw,560px);--slide-h:calc(var(--slide-w)*.82)}
+    .carousel-slide{aspect-ratio:4/3.28;border-radius:16px}
+    .carousel-slide .veil{padding:46px 20px 18px}
+    .carousel-slide .veil h3{font-size:26px}
+    .carousel-arrow{width:46px;height:46px;font-size:21px}
+    .carousel-arrow.prev{left:10px}
+    .carousel-arrow.next{right:10px}
+  }
+
 
   /* ---------- about me page ---------- */
   .about-page{background:var(--cream);min-height:100svh}
@@ -653,14 +728,21 @@
   </section>
 
   <!-- PORTFOLIO -->
-  <section id="portfolio" aria-label="Portfolio">
+  <section id="portfolio" class="work-full" aria-label="Portfolio">
     <div class="work-head">
       <div class="wrap">
         <h2>MY <em>WORK</em></h2>
-        <p>My live website projects. Tap any project to see what goes into it — then imagine your business in its place.</p>
+        <p>My live website projects and app design. Swipe, drag, or use the arrows — tap the center project to see what goes into it.</p>
       </div>
     </div>
-    <div class="wrap"><div class="grid grid-preview" id="homeGrid"></div></div>
+    <div class="carousel" id="workCarousel" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+      <div class="carousel-viewport" id="carouselViewport">
+        <div id="homeGrid"></div>
+      </div>
+      <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Previous project"><span aria-hidden="true">&larr;</span></button>
+      <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Next project"><span aria-hidden="true">&rarr;</span></button>
+      <div class="carousel-dots" id="carouselDots" role="group" aria-label="Choose a project"></div>
+    </div>
     <div class="wrap show-more-wrap">
       <a class="btn show-more" href="#work">Show More <span aria-hidden="true">&rarr;</span></a>
       <p class="show-more-note">Opens the All Projects page &mdash; Figma and concept designs included.</p>
@@ -1059,7 +1141,7 @@
      colors:["#141824","#faf7e3","#e2c3a4","#d96f4e"]}
   ];
 
-  function tileHTML(p,i){
+  function tileHTML(p,i,extraClass){
     var scene = p.img
       ? '<span class="scene" style="background:'+p.bg+'"><img src="'+p.img+'" alt="'+(p.imgAlt||("Screenshot of the "+p.title+" website"))+'" loading="lazy"></span>'
       : '<span class="scene '+p.scene+'">'
@@ -1074,15 +1156,15 @@
       : (p.url
         ? '<span class="concept-tag live">Live Project</span>'
         : '<span class="concept-tag">Concept</span>');
-    return '<button type="button" class="tile" data-cat="'+p.cat+'" data-index="'+i+'" aria-label="View '+p.title+' project details">'
+    return '<button type="button" class="tile'+(extraClass?(" "+extraClass):"")+'" data-cat="'+p.cat+'" data-index="'+i+'" aria-label="View '+p.title+' project details">'
       +scene+tag
       +'<span class="veil"><span><h3>'+p.title+'</h3><p>'+p.sub+'</p></span><span class="view" aria-hidden="true">&rarr;</span></span>'
       +'</button>';
   }
   var homeGrid=document.getElementById("homeGrid");
   var allGrid=document.getElementById("allGrid");
-  /* homepage preview: the 3 live websites first; projects page: live, then Figma, then concepts */
-  homeGrid.innerHTML=projects.slice(0,3).map(function(p,i){return tileHTML(p,i);}).join("");
+  /* homepage carousel: the 3 live websites + Ramenly; projects page: live, then Figma, then concepts */
+  homeGrid.innerHTML=projects.slice(0,4).map(function(p,i){return tileHTML(p,i,"carousel-slide");}).join("");
   allGrid.innerHTML=projects.map(function(p,i){return tileHTML(p,i);}).join("");
   document.querySelectorAll(".project-count").forEach(function(el){el.textContent=projects.length;});
 
@@ -1121,14 +1203,135 @@
     overlay.classList.remove("open");
     if(lastFocus) lastFocus.focus();
   }
-  [homeGrid,allGrid].forEach(function(g){
-    g.addEventListener("click",function(e){
-      var tile=e.target.closest(".tile");
-      if(!tile) return;
-      lastFocus=tile;
-      openModal(projects[Number(tile.getAttribute("data-index"))]);
-    });
+  allGrid.addEventListener("click",function(e){
+    var tile=e.target.closest(".tile");
+    if(!tile) return;
+    lastFocus=tile;
+    openModal(projects[Number(tile.getAttribute("data-index"))]);
   });
+
+  /* homepage MY WORK carousel: center slide pops out, sides sit back */
+  var carousel=document.getElementById("workCarousel");
+  var viewport=document.getElementById("carouselViewport");
+  var slides=Array.prototype.slice.call(homeGrid.querySelectorAll(".carousel-slide"));
+  var dotsWrap=document.getElementById("carouselDots");
+  var current=1; /* start on OGoose so both neighbours peek in */
+  var suppressClick=false;
+  slides.forEach(function(slide,i){
+    slide.setAttribute("aria-roledescription","slide");
+    slide.setAttribute("aria-label",(i+1)+" of "+slides.length+": View "+projects[i].title+" project details");
+    var dot=document.createElement("button");
+    dot.type="button";
+    dot.setAttribute("aria-label","Go to "+projects[i].title);
+    dot.addEventListener("click",function(){ goTo(i); restartAuto(); });
+    dotsWrap.appendChild(dot);
+  });
+  var dots=Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
+  function signedOffset(i){
+    var n=slides.length, o=(i-current)%n;
+    if(o>n/2) o-=n;
+    if(o<-n/2) o+=n;
+    return o;
+  }
+  function renderCarousel(){
+    slides.forEach(function(slide,i){
+      var o=signedOffset(i);
+      var prev=slide.getAttribute("data-offset");
+      if(prev!==null && Math.abs(o-Number(prev))>1){
+        /* the far slide wraps around the back — move it without
+           sweeping across the center */
+        slide.classList.add("no-trans");
+        slide.setAttribute("data-offset",String(o));
+        void slide.offsetHeight;
+        slide.classList.remove("no-trans");
+      } else {
+        slide.setAttribute("data-offset",String(o));
+      }
+      slide.setAttribute("aria-hidden", o===0 ? "false" : "true");
+      slide.tabIndex = o===0 ? 0 : -1;
+    });
+    dots.forEach(function(dot,i){
+      if(i===current) dot.setAttribute("aria-current","true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+  function goTo(i){
+    current=((i%slides.length)+slides.length)%slides.length;
+    renderCarousel();
+  }
+  function step(dir){ goTo(current+dir); }
+  document.getElementById("carouselPrev").addEventListener("click",function(){ step(-1); restartAuto(); });
+  document.getElementById("carouselNext").addEventListener("click",function(){ step(1); restartAuto(); });
+  carousel.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){ e.preventDefault(); step(-1); restartAuto(); }
+    else if(e.key==="ArrowRight"){ e.preventDefault(); step(1); restartAuto(); }
+  });
+  homeGrid.addEventListener("click",function(e){
+    var tile=e.target.closest(".tile");
+    if(!tile) return;
+    if(suppressClick){ suppressClick=false; return; }
+    var idx=Number(tile.getAttribute("data-index"));
+    if(idx!==current){ goTo(idx); restartAuto(); return; }
+    lastFocus=tile;
+    openModal(projects[idx]);
+  });
+
+  /* swipe / drag */
+  var dragStartX=null, dragDX=0, dragging=false;
+  viewport.addEventListener("pointerdown",function(e){
+    dragStartX=e.clientX; dragDX=0; dragging=false;
+    pauseAuto();
+  });
+  viewport.addEventListener("pointermove",function(e){
+    if(dragStartX===null) return;
+    dragDX=e.clientX-dragStartX;
+    if(!dragging && Math.abs(dragDX)>8){
+      dragging=true;
+      viewport.classList.add("dragging");
+      try{ viewport.setPointerCapture(e.pointerId); }catch(err){}
+    }
+    if(dragging) viewport.style.setProperty("--drag",dragDX+"px");
+  });
+  function endDrag(){
+    if(dragStartX===null) return;
+    var wasDragging=dragging, dx=dragDX;
+    dragStartX=null; dragDX=0; dragging=false;
+    viewport.classList.remove("dragging");
+    viewport.style.setProperty("--drag","0px");
+    if(wasDragging){
+      suppressClick=true;
+      if(dx<=-55) step(1);
+      else if(dx>=55) step(-1);
+    }
+    restartAuto();
+  }
+  viewport.addEventListener("pointerup",endDrag);
+  viewport.addEventListener("pointercancel",endDrag);
+
+  /* auto-advance, paused on hover / focus / touch and for reduced motion */
+  var autoTimer=null, autoPaused=false;
+  function startAuto(){
+    if(reduced || autoTimer) return;
+    autoTimer=window.setInterval(function(){
+      if(autoPaused || document.hidden || overlay.classList.contains("open")) return;
+      if(document.getElementById("top").hidden) return;
+      step(1);
+    },5500);
+  }
+  function pauseAuto(){ autoPaused=true; }
+  function restartAuto(){
+    autoPaused=false;
+    if(autoTimer){ window.clearInterval(autoTimer); autoTimer=null; }
+    startAuto();
+  }
+  carousel.addEventListener("mouseenter",pauseAuto);
+  carousel.addEventListener("mouseleave",restartAuto);
+  carousel.addEventListener("focusin",pauseAuto);
+  carousel.addEventListener("focusout",function(e){
+    if(!carousel.contains(e.relatedTarget)) restartAuto();
+  });
+  renderCarousel();
+  startAuto();
 
   /* page routing: #about-me, #experience, #contact and #work are
      separate pages; every other hash is a section on the homepage */
