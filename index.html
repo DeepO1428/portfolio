@@ -766,26 +766,6 @@
   .tile .scene img{object-fit:contain;object-position:center}
   .show-more-wrap{background:var(--cream)}
 
-  /* proof: peach-to-dusty-blue gradient, scalloped cream card */
-  .proof{background:linear-gradient(180deg,#e8cdb4 0%,#d9c3bd 34%,#b7c3cb 68%,var(--sky) 100%);padding:clamp(80px,10vw,130px) 0}
-  .proof-card{
-    position:relative;max-width:760px;margin:0 auto;background:var(--cream-2);
-    padding:clamp(44px,6vw,64px) clamp(30px,6vw,70px);text-align:center;
-  }
-  .proof-card::before,.proof-card::after{
-    content:"";position:absolute;left:0;right:0;height:14px;
-    background-image:radial-gradient(circle at 12px 0,transparent 11px,var(--cream-2) 12px);
-    background-size:24px 14px;background-repeat:repeat-x;
-  }
-  .proof-card::before{top:-13px;transform:rotate(180deg)}
-  .proof-card::after{bottom:-13px}
-  .proof-card h2{font-size:clamp(36px,5vw,50px);margin:0 0 26px}
-  .proof-card>p{font-size:18px;color:#6f5f45;max-width:52ch;margin:0 auto}
-  .proof-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,40px);margin-top:40px;text-align:left}
-  .proof-steps h3{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 8px;color:var(--ink)}
-  .proof-steps h3 span{color:var(--coral);font-style:italic;margin-right:8px}
-  .proof-steps p{margin:0;font-size:15.5px;color:#6f5f45;line-height:1.7}
-
   /* stream: dusty blue ground, serif cream heading, pastel cards */
   .stream{background:var(--sky);padding:clamp(64px,8vw,100px) 0 clamp(76px,9vw,110px)}
   .stream h2{color:var(--cream-2);text-align:center;font-size:clamp(38px,5.4vw,56px);margin:0 0 14px}
@@ -845,7 +825,6 @@
     .hello-cols{grid-template-columns:1fr;text-align:left}
     .hello-divider{width:auto;height:1px}
     .hello-cols .btn{justify-self:start}
-    .proof-steps{grid-template-columns:1fr}
     .stream-grid{grid-template-columns:1fr}
     .stream-card{min-height:0}
     .work-pill .wp-label{padding:10px 14px 10px 6px;font-size:14px}
@@ -1084,30 +1063,6 @@
     <div class="wrap show-more-wrap">
       <a class="btn show-more" href="#work">View My Work <span aria-hidden="true">&rarr;</span></a>
       <p class="show-more-note">Opens the All Projects page &mdash; live websites and Figma designs.</p>
-    </div>
-  </section>
-
-  <!-- PROOF / PROCESS: gradient ground, scalloped cream card -->
-  <section class="proof" aria-label="How I work">
-    <div class="wrap">
-      <div class="proof-card">
-        <h2>A little proof of work.</h2>
-        <p>Live websites for a restaurant, an outdoor adventures platform and a digital agency &mdash; plus Figma app designs from food discovery to wellness. Here is how each one comes together:</p>
-        <div class="proof-steps">
-          <div>
-            <h3><span>01</span>Design</h3>
-            <p>Understanding user needs and business goals first &mdash; user research, responsive layouts, UI/UX and wireframes.</p>
-          </div>
-          <div>
-            <h3><span>02</span>Create</h3>
-            <p>Transforming insights into seamless, user-friendly experiences with HTML, CSS, JavaScript, WordPress, Webflow and Shopify.</p>
-          </div>
-          <div>
-            <h3><span>03</span>Influence</h3>
-            <p>Helping brands grow with SEO, social media, Meta Ads and HubSpot CRM &amp; email marketing that engages and converts.</p>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
