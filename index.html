@@ -53,6 +53,9 @@
     --serif:"Cormorant Garamond",Georgia,serif;
     --sans:"Jost",system-ui,sans-serif;
     --cond:"Barlow Condensed",Arial,sans-serif;
+    /* one centered container for the whole site */
+    --container:1280px;
+    --gutter:clamp(20px,4vw,48px);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -69,10 +72,10 @@
   /* ---------- header, like the reference: monogram left, spaced nav right ---------- */
   header{
     position:fixed;inset:0 0 auto 0;z-index:50;
-    display:flex;align-items:flex-start;justify-content:space-between;
-    padding:18px clamp(20px,4vw,56px);
+    padding:18px 0;
     transition:background .35s ease,box-shadow .35s ease,padding .35s ease;
   }
+  .header-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
   header.scrolled{background:rgba(244,241,214,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(22,35,63,.08);padding-top:10px;padding-bottom:10px}
   .brand{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1;min-height:44px}
   .monogram{font-family:var(--serif);font-weight:500;color:var(--ink);position:relative;height:52px;width:58px}
@@ -103,13 +106,16 @@
   .rail .line{width:1px;height:56px;background:rgba(22,35,63,.35)}
 
   section{position:relative}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  /* section backgrounds stay full-bleed; inner content aligns inside
+     this one centered container */
+  .wrap{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
 
   /* ---------- hero ---------- */
   .hero{
     min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:130px 20px 90px;background:var(--cream);overflow:hidden;
+    text-align:center;padding:130px 0 90px;background:var(--cream);overflow:hidden;
   }
+  .hero-inner{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
   .hero .hello{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,36px);color:var(--gold);margin:0}
   .hero h1{
     font-family:var(--serif);font-weight:500;line-height:.98;margin:10px 0 6px;
@@ -144,11 +150,12 @@
   .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream);transform:translateY(-2px)}
   .hero .btn{margin-top:38px}
   .shape{position:absolute;pointer-events:none}
-  .shape.circle-peach{width:300px;height:300px;border-radius:50%;background:var(--peach);opacity:.55;left:-120px;top:16%}
-  .shape.circle-blue{width:190px;height:190px;border-radius:50%;background:var(--blue);opacity:.5;right:-60px;top:12%}
-  .shape.arch{width:150px;height:220px;border-radius:90px 90px 0 0;background:var(--sage);opacity:.35;right:9%;bottom:-40px}
-  .shape.ring{width:120px;height:120px;border-radius:50%;border:2px solid var(--coral);opacity:.55;left:10%;bottom:14%}
-  .waves{position:absolute;left:6%;top:24%;opacity:.8}
+  /* decorative shapes hug the container edges on large screens */
+  .shape.circle-peach{width:300px;height:300px;border-radius:50%;background:var(--peach);opacity:.55;left:max(-120px,calc(50% - 760px));top:16%}
+  .shape.circle-blue{width:190px;height:190px;border-radius:50%;background:var(--blue);opacity:.5;right:max(-60px,calc(50% - 700px));top:12%}
+  .shape.arch{width:150px;height:220px;border-radius:90px 90px 0 0;background:var(--sage);opacity:.35;right:max(24px,calc(50% - 580px));bottom:-40px}
+  .shape.ring{width:120px;height:120px;border-radius:50%;border:2px solid var(--coral);opacity:.55;left:max(24px,calc(50% - 560px));bottom:14%}
+  .waves{position:absolute;left:max(24px,calc(50% - 600px));top:24%;opacity:.8}
   .scroll-cue{margin-top:56px;font-family:var(--cond);letter-spacing:.3em;font-size:12px;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding:12px;min-height:44px}
   .scroll-cue span{display:block;font-size:18px;letter-spacing:0;animation:bob 2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -163,7 +170,6 @@
   /* ---------- about: staggered editorial layout, site palette ---------- */
   .about{background:var(--peach);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,110px);overflow:hidden}
   .about-editorial{
-    max-width:1440px;padding-inline:clamp(24px,4vw,64px);
     display:grid;grid-template-columns:repeat(12,1fr);
     column-gap:clamp(18px,3vw,36px);row-gap:clamp(48px,7vw,92px);
     grid-template-areas:
@@ -339,7 +345,7 @@
   .scene-glow{background:linear-gradient(150deg,#e9d8f2,#b493cc 80%)}
   .scene-atelier{background:linear-gradient(150deg,#3a3f52,#141824 80%)}
   .scene-wander{background:linear-gradient(160deg,#a8c6dd,#92a9be 45%,#e8c39e 100%)}
-  .show-more-wrap{background:var(--cream);text-align:center;padding:44px 20px 64px}
+  .show-more-wrap{background:var(--cream);text-align:center;padding:44px 0 64px}
   .btn.show-more{
     background:var(--ink);border-color:var(--ink);color:var(--cream);
     padding:16px 44px;font-family:var(--cond);letter-spacing:.18em;
@@ -360,7 +366,7 @@
     background:rgba(250,247,227,.6);transition:background .25s,color .25s;
   }
   .back-btn:hover{background:var(--ink);color:var(--cream)}
-  .projects-foot{background:var(--cream);text-align:center;padding:56px 20px 72px}
+  .projects-foot{background:var(--cream);text-align:center;padding:56px 0 72px}
   .projects-foot h2{margin-bottom:10px}
   .projects-foot p{color:var(--ink-soft);font-size:17px;margin:0 auto 26px;max-width:52ch}
   .projects-foot .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
@@ -400,9 +406,9 @@
   #aboutTitle:focus{outline:none}
 
   /* ---------- contact / footer ---------- */
-  .contact{background:var(--peach);padding:clamp(60px,9vw,100px) clamp(16px,4vw,56px) 40px}
+  .contact{background:var(--peach);padding:clamp(60px,9vw,100px) 0 40px}
   .contact-panel{
-    max-width:1040px;margin:0 auto;background:var(--cream-2);
+    background:var(--cream-2);
     padding:clamp(36px,6vw,64px);display:grid;grid-template-columns:1.35fr 1fr;
     gap:clamp(30px,5vw,60px);box-shadow:0 24px 50px rgba(22,35,63,.12);
   }
@@ -484,7 +490,8 @@
     .who .photo{margin-inline:auto}
   }
   @media (max-width:640px){
-    header{padding-inline:16px;gap:10px}
+    :root{--gutter:18px}
+    .header-inner{gap:10px}
     nav{gap:12px;padding-top:8px}
     nav a{font-size:14px;letter-spacing:.08em;padding-inline:2px}
     .brand-name{display:none}
@@ -513,6 +520,7 @@
 <body>
 
 <header id="header">
+  <div class="wrap header-inner">
   <a class="brand" href="#top" aria-label="Amandeep Kaur — home">
     <span class="monogram" aria-hidden="true"><span class="a">A</span><span class="k">K</span></span>
     <span class="brand-name">Amandeep Kaur</span>
@@ -522,6 +530,7 @@
     <a href="#contact">Contact</a>
     <a href="#projects">Portfolio</a>
   </nav>
+  </div>
 </header>
 
 <div class="rail" aria-label="Quick links">
@@ -545,6 +554,7 @@
       <path d="M2 27 Q 20 17, 38 27 T 74 27 T 110 27 T 146 27" stroke="#b98a4e" stroke-width="2.5"/>
       <path d="M2 44 Q 20 34, 38 44 T 74 44 T 110 44 T 146 44" stroke="#5f7d99" stroke-width="2.5"/>
     </svg>
+    <div class="wrap hero-inner">
     <p class="hello">Hello, I&rsquo;m</p>
     <h1>Amandeep<br><em>Kaur</em></h1>
     <p class="role">Creative Digital Professional</p>
@@ -552,6 +562,7 @@
     <p class="hero-intro">I&rsquo;m passionate about web design, digital marketing and emerging technologies. I combine creativity and technology to build engaging digital experiences, strengthen online presence and help brands grow.</p>
     <a class="btn" href="#portfolio">Design Work <span aria-hidden="true">&darr;</span></a>
     <a class="scroll-cue" href="#about">Scroll<span aria-hidden="true">&#8964;</span></a>
+    </div>
   </section>
 
   <div class="marquee" aria-label="Skills: HTML, CSS, Bootstrap, JavaScript, WordPress, Figma, Photoshop, SEO, Google Analytics, React and TypeScript, Webflow, Shopify, Meta Ads, HubSpot CRM and Email Marketing, Canva">
@@ -604,8 +615,8 @@
         <p>My live website projects. Tap any project to see what goes into it — then imagine your business in its place.</p>
       </div>
     </div>
-    <div class="grid grid-preview" id="homeGrid"></div>
-    <div class="show-more-wrap">
+    <div class="wrap"><div class="grid grid-preview" id="homeGrid"></div></div>
+    <div class="wrap show-more-wrap">
       <a class="btn show-more" href="#projects">Show More <span aria-hidden="true">&rarr;</span></a>
       <p class="show-more-note">Opens the All Projects page &mdash; Figma and concept designs included.</p>
     </div>
@@ -613,6 +624,7 @@
 
   <!-- CONTACT -->
   <section class="contact" id="contact" aria-label="Contact">
+    <div class="wrap">
     <div class="contact-panel reveal">
       <div>
         <h2>Thanks for<br>stopping by!</h2>
@@ -656,6 +668,7 @@
         <a href="#top">Back to top</a>
       </div>
     </div>
+    </div>
   </section>
 </main>
 
@@ -678,8 +691,8 @@
         </div>
       </div>
     </div>
-    <div class="grid" id="allGrid"></div>
-    <div class="projects-foot">
+    <div class="wrap"><div class="grid" id="allGrid"></div></div>
+    <div class="wrap projects-foot">
       <h2>Have a project <em>in mind?</em></h2>
       <p>I&rsquo;d love to hear about it — tell me what your business needs and let&rsquo;s create something that helps it grow.</p>
       <div class="actions">
@@ -795,7 +808,7 @@
     </div>
   </section>
 
-  <div class="projects-foot">
+  <div class="wrap projects-foot">
     <h2>Have a project <em>in mind?</em></h2>
     <p>I&rsquo;d love to hear about it &mdash; tell me what your business needs and let&rsquo;s create something that helps it grow.</p>
     <div class="actions">
