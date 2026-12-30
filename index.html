@@ -2699,41 +2699,34 @@
   }
 
   /* ================================================================
-     ANIMATED HAMBURGER — not a regular three-line icon: unequal
-     lines that stretch on hover, an orange fill that sweeps up
-     inside the square button, and a springy morph into an X.
+     TWO-LINE TOGGLE — just two horizontal lines, no border and
+     no background. On click the lines move together and rotate
+     into a cross (X); clicking again returns them to two lines.
      The menu panel wipes open and its links stagger in.
      ================================================================ */
   @media (max-width:720px){
     .menu-toggle{
-      position:relative;overflow:hidden;isolation:isolate;
-      width:52px;height:52px;padding:0 13px;
-      align-items:flex-end;gap:6px;
-      background:var(--surface);border:1.5px solid #16130f;color:#16130f;
-      transition:color .35s ease,border-color .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1);
+      position:relative;display:block;
+      width:48px;height:48px;padding:0;margin-left:auto;flex:none;
+      background:none;border:none;box-shadow:none;color:#16130f;
+      -webkit-tap-highlight-color:transparent;
+      transition:transform .25s ease,color .3s ease;
     }
-    /* orange fill sweeping up inside the button */
-    .menu-toggle::before{
-      content:"";position:absolute;inset:0;z-index:-1;
-      background:var(--accent-bright);
-      transform:translateY(101%);
-      transition:transform .45s cubic-bezier(.65,0,.25,1);
-    }
-    .menu-toggle:active{transform:scale(.94)}
+    .menu-toggle::before{content:none}
+    .menu-toggle:active{transform:scale(.92)}
     .menu-toggle span{
-      height:2.5px;background:currentColor;border-radius:0;
-      transition:transform .55s cubic-bezier(.68,-.55,.27,1.55),
-                 width .4s cubic-bezier(.65,0,.25,1),opacity .3s ease;
+      position:absolute;left:50%;top:50%;
+      width:30px;height:2.5px;
+      background:currentColor;border-radius:0;opacity:1;
+      transition:transform .45s cubic-bezier(.68,-.55,.27,1.55);
     }
-    .menu-toggle span:nth-child(1){width:26px}
-    .menu-toggle span:nth-child(2){width:16px}
-    .menu-toggle span:nth-child(3){width:26px}
-    /* open state: fill in, lines spring into an X */
+    /* the two horizontal lines */
+    .menu-toggle span:nth-child(1){transform:translate(-50%,calc(-50% - 5px))}
+    .menu-toggle span:nth-child(2){transform:translate(-50%,calc(-50% + 5px))}
+    /* open state: the lines morph into a cross */
     header.menu-open .menu-toggle{color:#16130f}
-    header.menu-open .menu-toggle::before{transform:translateY(0)}
-    header.menu-open .menu-toggle span:nth-child(1){width:26px;transform:translateY(8.5px) rotate(45deg)}
-    header.menu-open .menu-toggle span:nth-child(2){width:26px;opacity:0;transform:translateX(14px) scaleX(.2)}
-    header.menu-open .menu-toggle span:nth-child(3){width:26px;transform:translateY(-8.5px) rotate(-45deg)}
+    header.menu-open .menu-toggle span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
+    header.menu-open .menu-toggle span:nth-child(2){transform:translate(-50%,-50%) rotate(-45deg)}
 
     /* menu panel: wipes open, links stagger in */
     header nav{display:none}
@@ -2773,10 +2766,8 @@
     }
   }
   @media (hover:hover) and (pointer:fine) and (max-width:720px){
-    /* lines stretch to full width and the fill peeks in on hover */
-    .menu-toggle:hover span:nth-child(2){width:26px}
-    .menu-toggle:hover::before{transform:translateY(78%)}
-    header.menu-open .menu-toggle:hover::before{transform:translateY(0)}
+    /* hover: the lines turn accent orange */
+    .menu-toggle:hover{color:var(--accent)}
   }
   @media (prefers-reduced-motion:reduce){
     .menu-toggle,.menu-toggle::before,.menu-toggle span,
@@ -2802,7 +2793,7 @@
     <span class="brand-full">AMANDEEP <span class="brand-kaur">KAUR</span></span>
   </a>
   <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
-    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
   </button>
   <nav id="mainNav" aria-label="Main">
     <a href="#work">MY WORK</a>
@@ -3148,6 +3139,7 @@
       <p class="foot-bar-copy">&copy; <span id="year">2026</span></p>
       <p class="foot-bar-links">
         <a href="https://www.linkedin.com/in/amandeep-kaur-21a398235/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/DeepO1428" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
         <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </p>
     </div>
