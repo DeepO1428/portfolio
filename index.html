@@ -3485,11 +3485,19 @@ const projects=[
     var target=hash==="#top"?document.body:document.getElementById(hash.slice(1));
     if(!target) return;
     e.preventDefault();
-    try{window.history.pushState(null,"",hash);}catch(err){}
-    if(hash==="#top") window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
-    else target.scrollIntoView({behavior:reduced?"auto":"smooth"});
+    if(hash==="#top"){
+      /* logo / Back to top: scroll up without leaving #top in the URL */
+      try{window.history.replaceState(null,"",window.location.pathname+window.location.search);}catch(err){}
+      window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+    } else {
+      try{window.history.pushState(null,"",hash);}catch(err){}
+      target.scrollIntoView({behavior:reduced?"auto":"smooth"});
+    }
   });
-  if(window.location.hash.length>1){
+  if(window.location.hash==="#top"){
+    /* arriving with /#top: clean the URL back to the plain address */
+    try{window.history.replaceState(null,"",window.location.pathname+window.location.search);}catch(err){}
+  } else if(window.location.hash.length>1){
     var start=document.getElementById(window.location.hash.slice(1));
     if(start) setTimeout(function(){start.scrollIntoView();},60);
   }
